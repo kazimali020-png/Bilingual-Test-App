@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillVerify AI | Interactive MCQ Assessment</title>
+  <style>
+    :root {
+      --primary: #4338ca;
+      --primary2: #6366f1;
+      --ink: #172033;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --bg: #f5f7fb;
+      --green: #059669;
+      --red: #e11d48;
+      --amber: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    html[dir="ltr"] body {
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .top {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 19px;
+    }
+
+    .logo {
+      background: var(--primary);
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    .right-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 5px;
+      background: #eef2ff;
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .tab {
+      border: 0;
+      padding: 9px 13px;
+      border-radius: 9px;
+      background: transparent;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .tab.active {
+      background: white;
+      color: var(--primary);
+      box-shadow: 0 1px 4px #0001;
+    }
+
+    .lang-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #172033;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .lang-btn:hover {
+      background: #eef2ff;
+      border-color: var(--primary2);
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 26px auto;
+      padding: 0 18px 50px;
+    }
+
+    .hero {
+      padding: 26px;
+      border-radius: 20px;
+      color: white;
+      background: linear-gradient(120deg, #3730a3, #6d28d9);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(23px, 4vw, 34px);
+      margin: 5px 0;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #e0e7ff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.35fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 21px;
+      box-shadow: 0 4px 15px #0f172a08;
+    }
+
+    .card h2 {
+      font-size: 18px;
+      margin: 0 0 17px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: white;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--primary2);
+      box-shadow: 0 0 0 3px #6366f122;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 11px;
+      padding: 11px 16px;
+      font-weight: 750;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.15s;
+    }
+
+    .primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .primary:hover {
+      background: #3730a3;
+    }
+
+    .secondary {
+      background: #eef2ff;
+      color: var(--primary);
+    }
+
+    .secondary:hover {
+      background: #e0e7ff;
+    }
+
+    .success {
+      background: var(--green);
+      color: white;
+    }
+
+    .danger {
+      background: #fff1f2;
+      color: var(--red);
+    }
+
+    .danger:hover {
+      background: #ffe4e6;
+    }
+
+    .outline {
+      background: white;
+      border: 1px solid var(--line);
+      color: #334155;
+    }
+
+    .outline:hover {
+      background: #f8fafc;
+    }
+
+    .full {
+      width: 100%;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .qitem {
+      padding: 15px 0;
+      border-bottom: 1px solid #edf0f5;
+    }
+
+    .qitem:last-child {
+      border: 0;
+    }
+
+    .qmeta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .qtext {
+      font-weight: 700;
+      margin: 7px 0;
+    }
+
+    .options-preview {
+      font-size: 13px;
+      color: #64748b;
+      margin: 0;
+      padding-inline-start: 20px;
+    }
+
+    .correct {
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .pill {
+      font-size: 11px;
+      border-radius: 30px;
+      padding: 4px 9px;
+      background: #eef2ff;
+      color: var(--primary);
+      font-weight: 800;
+      display: inline-block;
+    }
+
+    .notice {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin: 14px 0;
+    }
+
+    html[dir="ltr"] .notice {
+      border-inline-start: 4px solid #d97706;
+    }
+
+    html[dir="rtl"] .notice {
+      border-inline-start: 4px solid #d97706;
+    }
+
+    .question-card {
+      max-width: 780px;
+      margin: auto;
+    }
+
+    .testbar {
+      background: #0f172a;
+      color: white;
+      padding: 13px 17px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .timer {
+      color: #fbbf24;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      font-size: 18px;
+    }
+
+    .progress {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 12px 0 18px;
+    }
+
+    .progress > div {
+      height: 100%;
+      background: var(--primary2);
+      width: 0;
+      transition: width 0.2s;
+    }
+
+    .choice {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      text-align: start;
+      width: 100%;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white;
+      margin: 9px 0;
+      color: #334155;
+    }
+
+    .choice:hover {
+      border-color: #a5b4fc;
+      background: #f8faff;
+    }
+
+    .choice.selected {
+      border: 2px solid var(--primary2);
+      background: #eef2ff;
+      color: #312e81;
+      padding: 13px;
+    }
+
+    .letter {
+      flex: 0 0 27px;
+      height: 27px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #f1f5f9;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .selected .letter {
+      background: var(--primary);
+      color: white;
+    }
+
+    .test-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .stat {
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #f8fafc;
+    }
+
+    .stat small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .stat strong {
+      font-size: 22px;
+    }
+
+    .result-head {
+      background: #0f172a;
+      color: white;
+      padding: 25px;
+      border-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .score {
+      font-size: 34px;
+      color: #6ee7b7;
+      font-weight: 900;
+    }
+
+    .review {
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin: 9px 0;
+    }
+
+    .review.good {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+
+    .review.bad {
+      background: #fff1f2;
+      border-color: #fecdd3;
+    }
+
+    .small {
+      font-size: 12px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 12px;
+      margin-top: 28px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      background: #0f172a;
+      color: white;
+      padding: 12px 17px;
+      border-radius: 11px;
+      box-shadow: 0 8px 30px #0003;
+      z-index: 10;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: 0.25s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filelabel {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #475569;
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    @media print {
+      .top, .toolbar, .footer {
+        display: none !important;
+      }
+      body {
+        background: white;
+      }
+      .card {
+        border: 0;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .nav {
+        justify-content: center;
+      }
+      .brand {
+        width: 100%;
+        justify-content: center;
+      }
+      .right-controls {
+        width: 100%;
+        justify-content: center;
+      }
+      .tabs {
+        justify-content: center;
+        flex: 1;
+      }
+      .tab {
+        flex: 1;
+      }
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+      .result-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .wrap {
+        padding: 0 12px 35px;
+        margin-top: 16px;
+      }
+      .card {
+        padding: 16px;
+      }
+      .row {
+        grid-template-columns: 1fr;
+      }
+      .stats {
+        grid-template-columns: 1fr;
+      }
+      .test-actions .btn {
+        flex: 1;
+        padding: 10px 8px;
+      }
+      .hero {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="top">
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">✓</div>
+        <span>SkillVerify <span style="color:var(--primary)">MCQ TEST</span></span>
+      </div>
+
+      <div class="right-controls">
+        <nav class="tabs">
+          <button id="tab-admin" class="tab active" onclick="showView('admin')">ٹیسٹ تیار کریں</button>
+          <button id="tab-candidate" class="tab" onclick="showView('candidate')">امیدوار کا ٹیسٹ</button>
+          <button id="tab-results" class="tab" onclick="showView('results')">نتائج</button>
+        </nav>
+        <button id="langToggle" class="lang-btn" onclick="toggleLang()">اردو / EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- VIEW 1: ADMIN / TEST BUILDER -->
+    <section id="view-admin">
+      <div class="hero">
+        <span class="pill" style="background:#ffffff22;color:#fff">SMART ASSESSMENT PLATFORM</span>
+        <h1 id="heroTitle">اپنا MCQ ٹیسٹ بنائیں اور امیدوار کی جانچ کریں</h1>
+        <p id="heroSub">سوالات شامل کریں، وقت مقرر کریں، ٹیسٹ چلائیں اور فوری نتیجہ حاصل کریں۔</p>
+      </div>
+
+      <div class="grid">
+        <!-- Left Column: Test Settings -->
+        <div>
+          <div class="card">
+            <h2 id="settingsHeading">ٹیسٹ کی ترتیبات</h2>
+
+            <div class="field">
+              <label id="lblOrg" for="org">ادارے / اکیڈمی کا نام</label>
+              <input id="org" type="text" value="SkillVerify Academy" />
+            </div>
+
+            <div class="field">
+              <label id="lblTitle" for="testTitle">ٹیسٹ / مضمون کا عنوان</label>
+              <input id="testTitle" type="text" value="General Knowledge MCQs Test" />
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label id="lblDuration" for="duration">وقت (منٹ)</label>
+                <input id="duration" type="number" min="1" max="180" value="10" />
+              </div>
+
+              <div class="field">
+                <label id="lblPass" for="passMark">پاسنگ فیصد</label>
+                <input id="passMark" type="number" min="1" max="100" value="50" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label id="lblInstructions" for="instructions">ہدایات</label>
+              <textarea id="instructions" rows="3">ہر سوال کے چار ممکنہ جوابات ہیں۔ درست جواب منتخب کریں۔ وقت ختم ہونے پر ٹیسٹ خودکار طور پر جمع ہو جائے گا۔</textarea>
+            </div>
+
+            <button id="launchBtn" class="btn success full" onclick="launchTest()">ٹیسٹ شروع کریں ▶</button>
+          </div>
+        </div>
+
+        <!-- Right Column: Add Question & Preview List -->
+        <div>
+          <div class="card" style="margin-bottom:20px">
+            <h2 id="addQHeading">نیا سوال شامل کریں</h2>
+
+            <div class="field">
+              <label id="lblQuestion" for="newQuestion">سوال</label>
+              <textarea id="newQuestion" rows="2" placeholder="سوال یہاں لکھیں"></textarea>
+            </div>
+
+            <div class="field">
+              <label id="lblSkill" for="newSkill">مہارت / موضوع (اختیاری)</label>
+              <input id="newSkill" type="text" placeholder="مثلاً Grammar, Science, GK" />
+            </div>
+
+            <div class="field">
+              <label id="lblOptions">چار جوابات</label>
+              <div class="row" style="margin-bottom:10px">
+                <input id="opt0" type="text" placeholder="آپشن A" />
+                <input id="opt1" type="text" placeholder="آپشن B" />
+              </div>
+              <div class="row">
+                <input id="opt2" type="text" placeholder="آپشن C" />
+                <input id="opt3" type="text" placeholder="آپشن D" />
+              </div>
+            </div>
+
+            <div class="row" style="align-items:end">
+              <div class="field" style="margin-bottom:0">
+                <label id="lblCorrect" for="correct">درست جواب</label>
+                <select id="correct">
+                  <option value="0">A</option>
+                  <option value="1">B</option>
+                  <option value="2">C</option>
+                  <option value="3">D</option>
+                </select>
+              </div>
+              <button id="addQBtn" class="btn primary full" onclick="addQuestion()">＋ سوال شامل کریں</button>
+            </div>
+
+            <p id="adminNote" class="notice">آپ کم از کم ایک سوال کے ساتھ ٹیسٹ چلا سکتے ہیں۔ سوالات اسی براؤزر میں محفوظ رہیں گے۔</p>
+
+            <div class="toolbar">
+              <button id="exportBtn" class="btn outline small" onclick="downloadQuestions()">JSON ایکسپورٹ</button>
+              <label class="btn outline small filelabel" style="cursor:pointer">
+                <span id="importLabel">JSON امپورٹ</span>
+                <input type="file" accept=".json,application/json" class="hidden" onchange="importQuestions(event)" />
+              </label>
+              <button id="resetBtn" class="btn danger small" onclick="resetQuestions()">تمام سوال حذف کریں</button>
+            </div>
+          </div>
+
+          <!-- Questions List Card -->
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <h2 id="qListHeading" style="margin:0">سوالات کی فہرست</h2>
+              <span id="questionCount" class="pill">0 سوالات</span>
+            </div>
+            <div id="previewList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: CANDIDATE ASSESSMENT -->
+    <section id="view-candidate" class="hidden">
+      <!-- 2A: Intro Screen -->
+      <div id="intro" class="card question-card">
+        <span class="pill">CANDIDATE ASSESSMENT</span>
+        <h1 id="introTitle" style="margin:10px 0 4px">General Knowledge MCQs Test</h1>
+        <p id="introOrg" class="muted" style="margin:0 0 16px">SkillVerify Academy</p>
+
+        <div class="stats">
+          <div class="stat">
+            <small id="lblTotalQ">کل سوالات</small>
+            <strong id="introTotal">0</strong>
+          </div>
+          <div class="stat">
+            <small id="lblTime">دورانیہ</small>
+            <strong id="introDuration">10 منٹ</strong>
+          </div>
+          <div class="stat">
+            <small id="lblPassCriteria">پاسنگ مارکس</small>
+            <strong id="introPass">50%</strong>
+          </div>
+        </div>
+
+        <div class="notice">
+          <strong id="introInstTitle">ٹیسٹ کی ہدایات</strong>
+          <p id="introInstructions" style="margin:6px 0 0"></p>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label id="lblCandName" for="candidateName">امیدوار کا پورا نام *</label>
+            <input id="candidateName" type="text" placeholder="اپنا نام درج کریں" />
+          </div>
+          <div class="field">
+            <label id="lblCandId" for="candidateId">ای میل / رول نمبر (اختیاری)</label>
+            <input id="candidateId" type="text" placeholder="ای میل یا رول نمبر" />
+          </div>
+        </div>
+
+        <button id="beginBtn" class="btn primary full" onclick="beginTest()">ہدایات قبول کریں اور ٹیسٹ شروع کریں</button>
+      </div>
+
+      <!-- 2B: Active Test Screen -->
+      <div id="activeTest" class="question-card hidden">
+        <div class="testbar">
+          <div>
+            <div id="testRunningLabel" class="small" style="color:#94a3b8">ٹیسٹ جاری ہے</div>
+            <strong id="candidateLabel">Candidate</strong>
+          </div>
+          <div id="timer" class="timer">10:00</div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span id="counter" class="small" style="font-weight:800;color:var(--primary)">سوال 1 / 1</span>
+            <span id="skillTag" class="tag">عمومی</span>
+          </div>
+
+          <div class="progress">
+            <div id="progressFill"></div>
+          </div>
+
+          <h2 id="questionText" style="font-size:20px;margin:10px 0 16px">سوال</h2>
+
+          <div id="answerOptions"></div>
+
+          <div class="test-actions">
+            <button id="prevBtn" class="btn outline" onclick="moveQuestion(-1)">پچھلا سوال</button>
+            <button id="nextBtn" class="btn primary" onclick="moveQuestion(1)">اگلا سوال</button>
+          </div>
+
+          <p id="changeAnsNote" class="muted" style="margin:14px 0 0;text-align:center">
+            آپ اپنے جوابات تبدیل کرنے کے لیے پچھلے سوال پر واپس جا سکتے ہیں۔
+          </p>
+        </div>
+      </div>
+
+      <!-- 2C: Candidate Result Report -->
+      <div id="candidateResult" class="card question-card hidden"></div>
+    </section>
+
+    <!-- VIEW 3: RESULTS HISTORY -->
+    <section id="view-results" class="hidden">
+      <div class="hero">
+        <h1 id="resHeroTitle">ٹیسٹ کے نتائج</h1>
+        <p id="resHeroSub">اس براؤزر میں محفوظ کیے گئے حالیہ نتائج دیکھیں۔</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+          <h2 id="resHistoryHeading" style="margin:0">نتائج کی ہسٹری</h2>
+          <button id="clearResBtn" class="btn danger small" onclick="clearResults()">ہسٹری صاف کریں</button>
+        </div>
+        <div id="resultsList"></div>
+      </div>
+    </section>
+
+    <footer id="footerText" class="footer">
+      SkillVerify MCQ Assessment • Bilingual offline-ready application
+    </footer>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    "use strict";
+
+    const $ = id => document.getElementById(id);
+    const letters = ["A", "B", "C", "D"];
+
+    const i18n = {
+      ur: {
+        dir: "rtl",
+        lang: "ur",
+        toggle: "اردو / EN",
+        tabAdmin: "ٹیسٹ تیار کریں",
+        tabCand: "امیدوار کا ٹیسٹ",
+        tabRes: "نتائج",
+        heroTitle: "اپنا MCQ ٹیسٹ بنائیں اور امیدوار کی جانچ کریں",
+        heroSub: "سوالات شامل کریں، وقت مقرر کریں، ٹیسٹ چلائیں اور فوری نتیجہ حاصل کریں۔",
+        settingsHeading: "ٹیسٹ کی ترتیبات",
+        lblOrg: "ادارے / اکیڈمی کا نام",
+        lblTitle: "ٹیسٹ / مضمون کا عنوان",
+        lblDuration: "وقت (منٹ)",
+        lblPass: "پاسنگ فیصد",
+        lblInstructions: "ہدایات",
+        defaultInst: "ہر سوال کے چار ممکنہ جوابات ہیں۔ درست جواب منتخب کریں۔ وقت ختم ہونے پر ٹیسٹ خودکار طور پر جمع ہو جائے گا۔",
+        addQHeading: "نیا سوال شامل کریں",
+        lblQuestion: "سوال",
+        phQuestion: "سوال یہاں لکھیں",
+        lblSkill: "مہارت / موضوع (اختیاری)",
+        phSkill: "مثلاً Grammar, Science, GK",
+        lblOptions: "چار جوابات",
+        phOpt: ["آپشن A", "آپشن B", "آپشن C", "آپشن D"],
+        lblCorrect: "درست جواب",
+        addQBtn: "＋ سوال شامل کریں",
+        adminNote: "آپ کم از کم ایک سوال کے ساتھ ٹیسٹ چلا سکتے ہیں۔ سوالات اسی براؤزر میں محفوظ رہیں گے۔",
+        exportBtn: "JSON ایکسپورٹ",
+        importLabel: "JSON امپورٹ",
+        resetBtn: "تمام سوال حذف کریں",
+        qListHeading: "سوالات کی فہرست",
+        qCountSuffix: "سوالات",
+        launchBtn: "ٹیسٹ شروع کریں ▶",
+        noQPreview: "ابھی کوئی سوال موجود نہیں۔ اوپر سے سوال شامل کریں۔",
+        general: "عمومی",
+        correctLabel: "درست",
+        deleteBtn: "حذف کریں",
+        lblTotalQ: "کل سوالات",
+        lblTime: "دورانیہ",
+        minSuffix: "منٹ",
+        lblPassCriteria: "پاسنگ مارکس",
+        introInstTitle: "ٹیسٹ کی ہدایات",
+        fallbackInst: "ہر سوال کا ایک درست جواب منتخب کریں۔",
+        lblCandName: "امیدوار کا پورا نام *",
+        phCandName: "اپنا نام درج کریں",
+        lblCandId: "ای میل / رول نمبر (اختیاری)",
+        phCandId: "ای میل یا رول نمبر",
+        beginBtn: "ہدایات قبول کریں اور ٹیسٹ شروع کریں",
+        testRunningLabel: "ٹیسٹ جاری ہے",
+        qCounter: (i, n) => `سوال ${i} / ${n}`,
+        prevBtn: "پچھلا سوال",
+        nextBtn: "اگلا سوال",
+        submitBtn: "ٹیسٹ جمع کریں",
+        changeAnsNote: "آپ اپنے جوابات تبدیل کرنے کے لیے پچھلے سوال پر واپس جا سکتے ہیں۔",
+        resHeroTitle: "ٹیسٹ کے نتائج",
+        resHeroSub: "اس براؤزر میں محفوظ کیے گئے حالیہ نتائج دیکھیں۔",
+        resHistoryHeading: "نتائج کی ہسٹری",
+        clearResBtn: "ہسٹری صاف کریں",
+        noRes: "ابھی کوئی نتیجہ محفوظ نہیں ہوا۔",
+        thCand: "امیدوار",
+        thTest: "ٹیسٹ",
+        thScore: "اسکور",
+        thResult: "نتیجہ",
+        thDate: "تاریخ",
+        pass: "پاس",
+        fail: "فیل",
+        yourScore: "حاصل کردہ نمبر",
+        passMarkLabel: "پاسنگ معیار",
+        reviewHeading: "جوابات کا تفصیلی جائزہ",
+        yourAns: "آپ کا جواب",
+        noAns: "جواب نہیں دیا",
+        rightAns: "درست جواب",
+        wrong: "غلط",
+        printBtn: "رپورٹ پرنٹ کریں",
+        copyBtn: "رپورٹ کاپی کریں",
+        adminPanelBtn: "ایڈمن پینل",
+        autoMsg: "وقت ختم ہونے پر ٹیسٹ خودکار طور پر جمع کیا گیا۔",
+        confirmLeave: "ٹیسٹ جاری ہے۔ باہر جانے سے ٹیسٹ منسوخ ہو جائے گا۔ کیا آپ جاری رکھنا چاہتے ہیں؟",
+        toastFillQ: "سوال اور چاروں جوابات درج کریں۔",
+        toastSavedQ: "سوال شامل اور محفوظ ہو گیا۔",
+        confirmDelQ: "کیا یہ سوال حذف کرنا چاہتے ہیں؟",
+        confirmResetQ: "تمام سوالات حذف کر کے خالی فہرست بنائیں؟",
+        toastImpOk: "سوالات کامیابی سے امپورٹ ہو گئے۔",
+        toastImpErr: "JSON فائل کا فارمیٹ درست نہیں۔",
+        toastNeedQ: "ٹیسٹ شروع کرنے کے لیے پہلے سوال شامل کریں۔",
+        toastNeedName: "امیدوار کا نام درج کریں۔",
+        toastNoQTest: "اس ٹیسٹ میں سوالات موجود نہیں۔",
+        confirmUnans: "کچھ سوالات کے جواب نہیں دیے گئے۔ کیا پھر بھی ٹیسٹ جمع کرنا چاہتے ہیں؟",
+        toastDone: "ٹیسٹ مکمل ہو گیا۔",
+        toastCopied: "رپورٹ کاپی ہو گئی۔",
+        toastCopyFail: "کاپی نہیں ہو سکی۔",
+        toastNoClip: "اس براؤزر میں کاپی کی سہولت دستیاب نہیں۔",
+        confirmClearRes: "کیا تمام محفوظ نتائج حذف کرنا چاہتے ہیں؟",
+        toastClearedRes: "نتائج کی ہسٹری صاف ہو گئی۔",
+        footerText: "SkillVerify MCQ Assessment • Bilingual offline-ready application"
+      },
+      en: {
+        dir: "ltr",
+        lang: "en",
+        toggle: "اردو / EN",
+        tabAdmin: "Create Test",
+        tabCand: "Candidate Test",
+        tabRes: "Results",
+        heroTitle: "Build Your MCQ Test & Assess Candidates",
+        heroSub: "Add questions, set duration, run live tests, and view instant results.",
+        settingsHeading: "Test Settings",
+        lblOrg: "Organization / Academy Name",
+        lblTitle: "Test / Subject Title",
+        lblDuration: "Duration (Minutes)",
+        lblPass: "Pass Percentage",
+        lblInstructions: "Instructions",
+        defaultInst: "Each question has four options. Select the best answer. The test auto-submits when time runs out.",
+        addQHeading: "Add New Question",
+        lblQuestion: "Question",
+        phQuestion: "Enter your question here",
+        lblSkill: "Skill / Topic (Optional)",
+        phSkill: "e.g. Grammar, Science, GK",
+        lblOptions: "Four Options",
+        phOpt: ["Option A", "Option B", "Option C", "Option D"],
+        lblCorrect: "Correct Answer",
+        addQBtn: "＋ Add Question",
+        adminNote: "You can run a test with at least one question. Questions stay saved in this browser.",
+        exportBtn: "Export JSON",
+        importLabel: "Import JSON",
+        resetBtn: "Delete All Questions",
+        qListHeading: "Questions List",
+        qCountSuffix: "Questions",
+        launchBtn: "Start Test ▶",
+        noQPreview: "No questions added yet. Add a question above.",
+        general: "General",
+        correctLabel: "Correct",
+        deleteBtn: "Delete",
+        lblTotalQ: "Total Questions",
+        lblTime: "Duration",
+        minSuffix: "min",
+        lblPassCriteria: "Pass Mark",
+        introInstTitle: "Test Instructions",
+        fallbackInst: "Select one correct answer for each question.",
+        lblCandName: "Candidate Full Name *",
+        phCandName: "Enter candidate full name",
+        lblCandId: "Email / Roll No. (Optional)",
+        phCandId: "Email or roll number",
+        beginBtn: "Accept Instructions & Start Test",
+        testRunningLabel: "Test in Progress",
+        qCounter: (i, n) => `Question ${i} / ${n}`,
+        prevBtn: "Previous",
+        nextBtn: "Next Question",
+        submitBtn: "Submit Test",
+        changeAnsNote: "You can return to previous questions to change your answers.",
+        resHeroTitle: "Test Results",
+        resHeroSub: "View recent results saved in this browser.",
+        resHistoryHeading: "Results History",
+        clearResBtn: "Clear History",
+        noRes: "No results saved yet.",
+        thCand: "Candidate",
+        thTest: "Test",
+        thScore: "Score",
+        thResult: "Result",
+        thDate: "Date",
+        pass: "Pass",
+        fail: "Fail",
+        yourScore: "Your Score",
+        passMarkLabel: "Pass Mark",
+        reviewHeading: "Detailed Answer Review",
+        yourAns: "Your answer",
+        noAns: "Not answered",
+        rightAns: "Correct answer",
+        wrong: "Incorrect",
+        printBtn: "Print Report",
+        copyBtn: "Copy Report",
+        adminPanelBtn: "Admin Panel",
+        autoMsg: "Test was automatically submitted because time expired.",
+        confirmLeave: "A test is currently in progress. Leaving will cancel it. Continue?",
+        toastFillQ: "Please enter the question and all four options.",
+        toastSavedQ: "Question added and saved.",
+        confirmDelQ: "Delete this question?",
+        confirmResetQ: "Delete all questions and start empty?",
+        toastImpOk: "Questions imported successfully.",
+        toastImpErr: "Invalid JSON file format.",
+        toastNeedQ: "Add at least one question before starting a test.",
+        toastNeedName: "Please enter candidate name.",
+        toastNoQTest: "There are no questions in this test.",
+        confirmUnans: "Some questions are unanswered. Submit the test anyway?",
+        toastDone: "Test completed.",
+        toastCopied: "Report copied.",
+        toastCopyFail: "Could not copy report.",
+        toastNoClip: "Clipboard access is not available in this browser.",
+        confirmClearRes: "Delete all saved results?",
+        toastClearedRes: "Results history cleared.",
+        footerText: "SkillVerify MCQ Assessment • Bilingual offline-ready application"
+      }
+    };
+
+    const starterQuestions = [
+      {
+        question: "پاکستان کا دارالحکومت کون سا شہر ہے؟",
+        skill: "پاکستان اسٹڈیز",
+        options: ["کراچی", "لاہور", "اسلام آباد", "پشاور"],
+        correctIndex: 2
+      },
+      {
+        question: "HTML کا بنیادی مقصد کیا ہے؟",
+        skill: "کمپیوٹر",
+        options: ["ویب صفحے کا ڈھانچہ بنانا", "ڈیٹا بیس چلانا", "تصویر ایڈٹ کرنا", "آپریٹنگ سسٹم بنانا"],
+        correctIndex: 0
+      },
+      {
+        question: "لفظ 'کتاب' کی جمع کیا ہے؟",
+        skill: "اردو",
+        options: ["کتابیں", "کتابان", "کتابات", "کتابی"],
+        correctIndex: 0
+      },
+      {
+        question: "پانی کا کیمیائی فارمولا کیا ہے؟",
+        skill: "سائنس",
+        options: ["CO₂", "H₂O", "O₂", "NaCl"],
+        correctIndex: 1
+      },
+      {
+        question: "ایک گھنٹے میں کتنے منٹ ہوتے ہیں؟",
+        skill: "ریاضی",
+        options: ["30", "45", "60", "90"],
+        correctIndex: 2
+      }
+    ];
+
+    let lang = load("sv_lang", "ur");
+    let questions = load("sv_questions", starterQuestions);
+    let answers = [];
+    let index = 0;
+    let remaining = 600;
+    let timerHandle = null;
+    let active = false;
+    let session = null;
+    let lastReport = null;
+
+    function t() {
+      return i18n[lang] || i18n.ur;
+    }
+
+    function load(k, fallback) {
+      try {
+        const v = JSON.parse(localStorage.getItem(k));
+        return v ?? fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function save(k, v) {
+      try {
+        localStorage.setItem(k, JSON.stringify(v));
+      } catch {}
+    }
+
+    function toast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[c]));
+    }
+
+    function toggleLang() {
+      const prevInst = t().defaultInst;
+      const curInst = $("instructions").value.trim();
+      lang = lang === "ur" ? "en" : "ur";
+      save("sv_lang", lang);
+      applyLang(!curInst || curInst === prevInst);
+    }
+
+    function applyLang(updateDefaultInst = false) {
+      const d = t();
+      document.documentElement.lang = d.lang;
+      document.documentElement.dir = d.dir;
+
+      $("langToggle").textContent = d.toggle;
+      $("tab-admin").textContent = d.tabAdmin;
+      $("tab-candidate").textContent = d.tabCand;
+      $("tab-results").textContent = d.tabRes;
+
+      $("heroTitle").textContent = d.heroTitle;
+      $("heroSub").textContent = d.heroSub;
+      $("settingsHeading").textContent = d.settingsHeading;
+      $("lblOrg").textContent = d.lblOrg;
+      $("lblTitle").textContent = d.lblTitle;
+      $("lblDuration").textContent = d.lblDuration;
+      $("lblPass").textContent = d.lblPass;
+      $("lblInstructions").textContent = d.lblInstructions;
+
+      if (updateDefaultInst) {
+        $("instructions").value = d.defaultInst;
+      }
+
+      $("addQHeading").textContent = d.addQHeading;
+      $("lblQuestion").textContent = d.lblQuestion;
+      $("newQuestion").placeholder = d.phQuestion;
+      $("lblSkill").textContent = d.lblSkill;
+      $("newSkill").placeholder = d.phSkill;
+      $("lblOptions").textContent = d.lblOptions;
+      [0, 1, 2, 3].forEach(i => {
+        if ($("opt" + i)) $("opt" + i).placeholder = d.phOpt[i];
+      });
+      $("lblCorrect").textContent = d.lblCorrect;
+      $("addQBtn").textContent = d.addQBtn;
+      $("adminNote").textContent = d.adminNote;
+      $("exportBtn").textContent = d.exportBtn;
+      $("importLabel").textContent = d.importLabel;
+      $("resetBtn").textContent = d.resetBtn;
+      $("qListHeading").textContent = d.qListHeading;
+      $("launchBtn").textContent = d.launchBtn;
+
+      $("lblTotalQ").textContent = d.lblTotalQ;
+      $("lblTime").textContent = d.lblTime;
+      $("lblPassCriteria").textContent = d.lblPassCriteria;
+      $("introInstTitle").textContent = d.introInstTitle;
+      $("lblCandName").textContent = d.lblCandName;
+      $("candidateName").placeholder = d.phCandName;
+      $("lblCandId").textContent = d.lblCandId;
+      $("candidateId").placeholder = d.phCandId;
+      $("beginBtn").textContent = d.beginBtn;
+
+      $("testRunningLabel").textContent = d.testRunningLabel;
+      $("prevBtn").textContent = d.prevBtn;
+      $("changeAnsNote").textContent = d.changeAnsNote;
+
+      $("resHeroTitle").textContent = d.resHeroTitle;
+      $("resHeroSub").textContent = d.resHeroSub;
+      $("resHistoryHeading").textContent = d.resHistoryHeading;
+      $("clearResBtn").textContent = d.clearResBtn;
+      $("footerText").textContent = d.footerText;
+
+      renderPreview();
+
+      if (!$("view-candidate").classList.contains("hidden")) {
+        if (active) {
+          renderQuestion();
+        } else if (!$("candidateResult").classList.contains("hidden") && lastReport) {
+          showReport(lastReport, true);
+        } else {
+          prepareIntro();
+        }
+      }
+
+      if (!$("view-results").classList.contains("hidden")) {
+        renderResults();
+      }
+    }
+
+    function config() {
+      return {
+        org: $("org").value.trim() || $("org").value,
+        title: $("testTitle").value.trim() || "MCQ Test",
+        duration: Math.max(1, Math.min(180, Number($("duration").value) || 10)),
+        pass: Math.max(1, Math.min(100, Number($("passMark").value) || 50)),
+        instructions: $("instructions").value.trim()
+      };
+    }
+
+    function showView(v) {
+      if (active && v !== "candidate") {
+        if (!confirm(t().confirmLeave)) return;
+        stopTimer();
+        active = false;
+      }
+
+      ["admin", "candidate", "results"].forEach(x => {
+        $("view-" + x).classList.toggle("hidden", x !== v);
+        $("tab-" + x).classList.toggle("active", x === v);
+      });
+
+      if (v === "admin") renderPreview();
+      if (v === "candidate") prepareIntro();
+      if (v === "results") renderResults();
+    }
+
+    function renderPreview() {
+      const d = t();
+      $("questionCount").textContent = questions.length + " " + d.qCountSuffix;
+
+      $("previewList").innerHTML = questions.length
+        ? questions.map((q, i) => `
+            <div class="qitem">
+              <div class="qmeta">
+                <span>${d.lblQuestion} ${i + 1} • ${esc(q.skill || d.general)}</span>
+                <span class="correct">${d.correctLabel}: ${letters[q.correctIndex]}</span>
+              </div>
+              <div class="qtext">${esc(q.question)}</div>
+              <ul class="options-preview">
+                ${q.options.map((o, j) => `<li class="${j === q.correctIndex ? "correct" : ""}">${letters[j]}. ${esc(o)}</li>`).join("")}
+              </ul>
+              <button class="btn danger small" style="margin-top:9px;padding:5px 9px" onclick="deleteQuestion(${i})">${d.deleteBtn}</button>
+            </div>
+          `).join("")
+        : '<p class="muted">' + esc(d.noQPreview) + '</p>';
+    }
+
+    function addQuestion() {
+      const d = t();
+      const q = $("newQuestion").value.trim();
+      const opts = [0, 1, 2, 3].map(i => $("opt" + i).value.trim());
+
+      if (!q || opts.some(x => !x)) {
+        toast(d.toastFillQ);
+        return;
+      }
+
+      questions.push({
+        question: q,
+        skill: $("newSkill").value.trim() || d.general,
+        options: opts,
+        correctIndex: Number($("correct").value)
+      });
+
+      save("sv_questions", questions);
+      ["newQuestion", "newSkill", "opt0", "opt1", "opt2", "opt3"].forEach(id => $(id).value = "");
+      renderPreview();
+      toast(d.toastSavedQ);
+    }
+
+    function deleteQuestion(i) {
+      if (!confirm(t().confirmDelQ)) return;
+      questions.splice(i, 1);
+      save("sv_questions", questions);
+      renderPreview();
+    }
+
+    function resetQuestions() {
+      if (!confirm(t().confirmResetQ)) return;
+      questions = [];
+      save("sv_questions", questions);
+      renderPreview();
+    }
+
+    function downloadQuestions() {
+      const blob = new Blob([JSON.stringify({ config: config(), questions }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "skillverify-questions.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function importQuestions(e) {
+      const d = t();
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const data = JSON.parse(r.result);
+          const arr = Array.isArray(data) ? data : data.questions;
+          if (!Array.isArray(arr) || !arr.length) throw Error();
+
+          const clean = arr.map(q => {
+            if (
+              typeof q.question !== "string" ||
+              !Array.isArray(q.options) ||
+              q.options.length !== 4 ||
+              !Number.isInteger(q.correctIndex) ||
+              q.correctIndex < 0 ||
+              q.correctIndex > 3 ||
+              q.options.some(o => typeof o !== "string")
+            ) {
+              throw Error();
+            }
+            return {
+              question: q.question,
+              skill: q.skill || d.general,
+              options: q.options,
+              correctIndex: q.correctIndex
+            };
+          });
+
+          if (data.config) {
+            if (data.config.org) $("org").value = data.config.org;
+            if (data.config.title) $("testTitle").value = data.config.title;
+            if (data.config.duration) $("duration").value = data.config.duration;
+            if (data.config.pass) $("passMark").value = data.config.pass;
+            if (data.config.instructions) $("instructions").value = data.config.instructions;
+          }
+
+          questions = clean;
+          save("sv_questions", questions);
+          renderPreview();
+          toast(d.toastImpOk);
+        } catch {
+          toast(d.toastImpErr);
+        }
+        e.target.value = "";
+      };
+      r.readAsText(file);
+    }
+
+    function launchTest() {
+      if (!questions.length) {
+        toast(t().toastNeedQ);
+        return;
+      }
+      showView("candidate");
+    }
+
+    function prepareIntro() {
+      const c = config();
+      const d = t();
+      $("introTitle").textContent = c.title;
+      $("introOrg").textContent = c.org;
+      $("introTotal").textContent = questions.length;
+      $("introDuration").textContent = c.duration + " " + d.minSuffix;
+      $("introPass").textContent = c.pass + "%";
+      $("introInstructions").textContent = c.instructions || d.fallbackInst;
+
+      $("intro").classList.remove("hidden");
+      $("activeTest").classList.add("hidden");
+      $("candidateResult").classList.add("hidden");
+    }
+
+    function beginTest() {
+      const d = t();
+      const name = $("candidateName").value.trim();
+
+      if (!name) {
+        toast(d.toastNeedName);
+        return;
+      }
+      if (!questions.length) {
+        toast(d.toastNoQTest);
+        return;
+      }
+
+      session = {
+        ...config(),
+        name,
+        id: $("candidateId").value.trim(),
+        started: new Date().toISOString()
+      };
+
+      answers = Array(questions.length).fill(null);
+      index = 0;
+      remaining = session.duration * 60;
+      active = true;
+
+      $("candidateLabel").textContent = name;
+      $("intro").classList.add("hidden");
+      $("activeTest").classList.remove("hidden");
+      $("candidateResult").classList.add("hidden");
+
+      renderQuestion();
+      startTimer();
+    }
+
+    function startTimer() {
+      stopTimer();
+      updateTimer();
+      timerHandle = setInterval(() => {
+        remaining--;
+        updateTimer();
+        if (remaining <= 0) {
+          stopTimer();
+          finishTest(true);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerHandle) {
+        clearInterval(timerHandle);
+        timerHandle = null;
+      }
+    }
+
+    function updateTimer() {
+      $("timer").textContent =
+        String(Math.floor(remaining / 60)).padStart(2, "0") +
+        ":" +
+        String(remaining % 60).padStart(2, "0");
+      $("timer").style.color = remaining <= 60 ? "#fb7185" : "#fbbf24";
+    }
+
+    function renderQuestion() {
+      const d = t();
+      const q = questions[index];
+
+      $("counter").textContent = d.qCounter(index + 1, questions.length);
+      $("skillTag").textContent = q.skill || d.general;
+      $("questionText").textContent = q.question;
+      $("progressFill").style.width = ((index + 1) / questions.length * 100) + "%";
+
+      $("answerOptions").innerHTML = q.options.map((o, j) => `
+        <button class="choice ${answers[index] === j ? "selected" : ""}" onclick="chooseAnswer(${j})">
+          <span class="letter">${letters[j]}</span>
+          <span>${esc(o)}</span>
+        </button>
+      `).join("");
+
+      $("prevBtn").disabled = index === 0;
+      $("prevBtn").style.opacity = index === 0 ? ".45" : "1";
+      $("nextBtn").textContent = index === questions.length - 1 ? d.submitBtn : d.nextBtn;
+    }
+
+    function chooseAnswer(j) {
+      if (!active) return;
+      answers[index] = j;
+      renderQuestion();
+    }
+
+    function moveQuestion(dir) {
+      const d = t();
+      if (!active) return;
+
+      if (dir === 1 && index === questions.length - 1) {
+        if (answers.some(a => a === null) && !confirm(d.confirmUnans)) return;
+        finishTest(false);
+        return;
+      }
+
+      index = Math.max(0, Math.min(questions.length - 1, index + dir));
+      renderQuestion();
+    }
+
+    function finishTest(auto) {
+      if (!active) return;
+      active = false;
+      stopTimer();
+
+      const correct = questions.reduce((n, q, i) => n + (answers[i] === q.correctIndex ? 1 : 0), 0);
+      const percent = Math.round((correct / questions.length) * 100);
+      const c = session;
+
+      const record = {
+        name: c.name,
+        id: c.id,
+        title: c.title,
+        org: c.org,
+        pass: c.pass,
+        score: percent,
+        correct,
+        total: questions.length,
+        passed: percent >= c.pass,
+        auto,
+        date: new Date().toISOString()
+      };
+
+      lastReport = record;
+      let history = load("sv_results", []);
+      history.unshift(record);
+      save("sv_results", history.slice(0, 100));
+
+      showReport(record, false);
+    }
+
+    function showReport(r, silent = false) {
+      const d = t();
+      const passMark = r.pass ?? (session ? session.pass : 50);
+
+      $("activeTest").classList.add("hidden");
+      const box = $("candidateResult");
+      box.classList.remove("hidden");
+
+      box.innerHTML = `
+        <div class="result-head">
+          <div>
+            <span class="pill" style="background:#ffffff20;color:#c7d2fe">ASSESSMENT REPORT</span>
+            <h2 style="margin:8px 0 2px;color:white">${esc(r.name)}</h2>
+            <div class="small" style="color:#cbd5e1">${esc(r.title)} • ${esc(r.org)}</div>
+          </div>
+          <div>
+            <div class="small" style="color:#cbd5e1">${d.yourScore}</div>
+            <div class="score">${r.score}%</div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <small>${d.correctLabel}</small>
+            <strong>${r.correct}/${r.total}</strong>
+          </div>
+          <div class="stat">
+            <small>${d.thResult}</small>
+            <strong style="color:${r.passed ? "#059669" : "#e11d48"}">${r.passed ? d.pass : d.fail}</strong>
+          </div>
+          <div class="stat">
+            <small>${d.passMarkLabel}</small>
+            <strong>${passMark}%</strong>
+          </div>
+        </div>
+
+        <h2>${d.reviewHeading}</h2>
+        ${questions.map((q, i) => {
+          const ok = answers[i] === q.correctIndex;
+          return `
+            <div class="review ${ok ? "good" : "bad"}">
+              <strong>${d.lblQuestion} ${i + 1}: ${esc(q.question)}</strong>
+              <p class="small" style="margin:6px 0 2px">${d.yourAns}: ${answers[i] === null ? d.noAns : letters[answers[i]] + ". " + esc(q.options[answers[i]])}</p>
+              <p class="small" style="margin:2px 0 8px">${d.rightAns}: <strong>${letters[q.correctIndex]}. ${esc(q.options[q.correctIndex])}</strong></p>
+              <span class="pill" style="background:${ok ? "#d1fae5" : "#ffe4e6"};color:${ok ? "#047857" : "#be123c"}">${ok ? d.correctLabel : d.wrong}</span>
+            </div>
+          `;
+        }).join("")}
+
+        <div class="toolbar" style="margin-top:18px">
+          <button class="btn primary" onclick="window.print()">${d.printBtn}</button>
+          <button class="btn secondary" onclick="copyCurrentReport()">${d.copyBtn}</button>
+          <button class="btn outline" onclick="showView('admin')">${d.adminPanelBtn}</button>
+        </div>
+
+        ${r.auto ? '<p class="notice">' + esc(d.autoMsg) + '</p>' : ""}
+      `;
+
+      if (!silent) toast(d.toastDone);
+    }
+
+    function copyCurrentReport() {
+      const d = t();
+      const r = load("sv_results", [])[0];
+      if (!r) return;
+
+      const text = `SkillVerify Report
+Candidate: ${r.name}
+Test: ${r.title}
+Score: ${r.score}% (${r.correct}/${r.total})
+Result: ${r.passed ? "Pass" : "Fail"}
+Date: ${new Date(r.date).toLocaleString()}`;
+
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => toast(d.toastCopied))
+          .catch(() => toast(d.toastCopyFail));
+      } else {
+        toast(d.toastNoClip);
+      }
+    }
+
+    function renderResults() {
+      const d = t();
+      const arr = load("sv_results", []);
+
+      $("resultsList").innerHTML = arr.length
+        ? `
+          <div style="overflow-x:auto">
+            <table style="width:100%;border-collapse:collapse;font-size:13px">
+              <thead>
+                <tr style="text-align:start;background:#f8fafc">
+                  <th style="padding:11px">${d.thCand}</th>
+                  <th>${d.thTest}</th>
+                  <th>${d.thScore}</th>
+                  <th>${d.thResult}</th>
+                  <th>${d.thDate}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${arr.map(r => `
+                  <tr style="border-top:1px solid var(--line)">
+                    <td style="padding:11px">${esc(r.name)}</td>
+                    <td>${esc(r.title)}</td>
+                    <td>${r.score}%</td>
+                    <td style="color:${r.passed ? "#059669" : "#e11d48"};font-weight:800">${r.passed ? d.pass : d.fail}</td>
+                    <td>${new Date(r.date).toLocaleString()}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `
+        : '<p class="muted">' + esc(d.noRes) + '</p>';
+    }
+
+    function clearResults() {
+      const d = t();
+      if (!confirm(d.confirmClearRes)) return;
+      save("sv_results", []);
+      renderResults();
+      toast(d.toastClearedRes);
+    }
+
+    window.addEventListener("beforeunload", e => {
+      if (active) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    // Initialize Application
+    applyLang(false);
+    prepareIntro();
+  </script>
+</body>
+</html>
